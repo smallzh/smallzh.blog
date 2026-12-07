@@ -1,0 +1,123 @@
+/* =============================================
+   拼音 / 音标页专用样式
+   - .ipa      : IPA 符号字体回退（Segoe UI 对 /ɜ/ /ɒ/ /ʊ/ 等覆盖不全）
+   - .say      : 可点击发音的元素，点击播放 docs/assets/audio/ 下音频
+   - .k-sm/.k-ym: 键位表里的声母（橙）/韵母（蓝），与原始键位图配色一致
+   ============================================= */
+
+.ipa,
+.ipa-table td,
+.ipa-table th {
+    font-family: "Doulos SIL", "Charis SIL", "Gentium Plus", "Segoe UI",
+        "Lucida Sans Unicode", "DejaVu Sans", "Arial Unicode MS", system-ui, sans-serif;
+}
+
+/* 不强制 nowrap：IPA 串里没有空格就不会断行（/tʃ/ 不会裂开），
+   而整句音标（如 ˈpiːpəlz əˈpɪnjənz …）需要能在空格处换行，否则窄屏撑破页面 */
+.ipa {
+    font-style: normal;
+    white-space: normal;
+}
+
+/* 表格里的音标比正文小一档时辨识度差，统一放大一点 */
+.vp-doc td .ipa,
+.vp-doc th .ipa {
+    font-size: 1.12em;
+}
+
+/* 单符号单元格（.  ˈ  ˌ  ɒ̃  x）：字形本身很小，单独放大 */
+.ipa.ipa-lg {
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+/* ---------- 发音按钮 ---------- */
+.say {
+    cursor: pointer;
+    padding: 0 2px;
+    border-radius: 3px;
+    border-bottom: 1px dashed rgba(128, 128, 128, .7);
+    transition: background-color .15s ease;
+    white-space: nowrap;
+}
+
+.say::after {
+    content: "▶";
+    display: inline-block;
+    margin-left: 2px;
+    font-size: .58em;
+    vertical-align: .5em;
+    opacity: .45;
+}
+
+.say:hover,
+.say:focus-visible {
+    background-color: rgba(128, 128, 128, .16);
+    outline: none;
+}
+
+.say:hover::after,
+.say.playing::after {
+    opacity: 1;
+}
+
+.say.playing {
+    background-color: rgba(128, 128, 128, .24);
+    border-bottom-style: solid;
+}
+
+/* 音素音轨（.say-ph）与例词音轨区分：点线、更淡，一眼看出点的是单个音还是整词 */
+.say.say-ph {
+    border-bottom-style: dotted;
+    border-bottom-color: rgba(128, 128, 128, .45);
+}
+
+/* ---------- 键位表 / 音标表 ----------
+   注：本项目 mkdocs 未启用 markdown 的 attr_list 扩展，
+   markdown 表格无法加 class，故这里不针对表格元素写样式，
+   表格外观统一由主题控制。 */
+
+/* 声母 / 韵母 配色（亮色） */
+.k-sm {
+    color: #c2571a;
+    font-weight: 600;
+}
+
+.k-ym {
+    color: #1f6feb;
+}
+
+/* 声母 / 韵母 配色（暗色） */
+html.dark .k-sm {
+    color: #f0913f;
+}
+
+html.dark .k-ym {
+    color: #79b8ff;
+}
+
+/* ---------- 窄屏 ----------
+   表格在 ≤768px 已由 developer-light.css 设为 block + overflow-x:auto，
+   双栏音标表本身能横向滚动；问题出在正文容器被表宽撑开，
+   这里放开容器约束，手机页面就不会整体左右拖动。 */
+@media (max-width: 768px) {
+    .vp-content,
+    .vp-doc {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .vp-doc table {
+        font-size: 13px;
+    }
+
+    .vp-doc th,
+    .vp-doc td {
+        padding: 8px 10px;
+    }
+
+    /* 长 URL 在窄屏下换行，避免单行链接把页面撑宽 */
+    .vp-doc a {
+        overflow-wrap: anywhere;
+    }
+}

@@ -26,7 +26,7 @@ nav:
       - 中文: significance/chinese.md
   - 趣图:
       - 你看到了什么? : qu_img/tizi.md
-      - 搜狗双拼输入法 : qu_img/sou_gou_shuang_pin.md
+      - 双拼、拼音与音标 : qu_img/sou_gou_shuang_pin.md
       - 大脑功能Map : qu_img/brain_map.md
   - 其他:
       - Tool: tool_repo.md
@@ -38,11 +38,13 @@ theme:
 extra_css:
   - assets/css/developer-light.css
   - assets/css/developer-dark.css
+  - assets/css/phonetic.css
 
 extra_javascript:
   # 主题切换脚本需最先加载：同步执行，首屏渲染前应用主题避免闪烁
   - assets/js/theme-toggle.js
   - assets/js/mermaid-zoom.js
+  - assets/js/phonetic-audio.js
 
 extra:
   site_description: smallzh 的个人博客 - 计算机知识笔记

@@ -43,6 +43,7 @@
 40. Do not seek to follow in the footsteps of others, instead, seek what they sought.
 41. Live as if you were to die tomorrow. Learn as if you were to live forever.
 42. Talent is a pursued interest. Anything that you're willing to practice, you can do.
+43. Never feel embarrassed or humiliated, And not because of a word from someone else. You have to be brave. You have to remember, Most people are also passers-by in your life.
 
 ## 2. 单词
 1. alone: *adj/adv*，单独；独自；仅仅，单，只；唯一，只有；孤独；单独地；寂寞；独力；孤苦伶仃；无依无靠
